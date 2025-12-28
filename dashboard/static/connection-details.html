@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection Details</title>
+    <link rel="stylesheet" href="/static/css/connection-details.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Deep Packet Analysis</h1>
+            <h2 id="connection-title">Loading...</h2>
+            <button class="btn" onclick="window.close()">← Back to Dashboard</button>
+        </div>
+
+        <div class="section">
+            <div class="toolbar">
+                <button id="expand-btn" class="btn" onclick="toggleJsonExpansion()">Collapse All</button>
+                <button class="btn" onclick="copyJsonToClipboard()">Copy JSON</button>
+            </div>
+            <div id="json-analysis-container">
+                <div class="json-container" id="json-viewer">
+                    <div class="muted">Loading analysis...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/connection-details.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+name: Build DPiracy
+
+on:
+  push:
+    branches: [ '*' ]
+  pull_request:
+    branches: [ '*' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Install C dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libpcap-dev libcjson-dev cmake build-essential pkg-config tshark
+    
+    - name: Build C engine
+      run: |
+        mkdir -p build
+        cd build
+        cmake ..
+        make
+        echo "C engine built successfully"
+    
+    - name: Setup Go
+      uses: actions/setup-go@v4
+      with:
+        go-version: '1.21'
+        cache-dependency-path: dashboard/go.sum
+    
+    - name: Install Go dependencies
+      working-directory: dashboard
+      run: |
+        go mod download
+        echo "Go dependencies installed"
+    
+    - name: Build Go dashboard
+      working-directory: dashboard
+      run: |
+        go build -o dashboard .
+        echo "Go dashboard built successfully"
+    
+    - name: Verify builds
+      run: |
+        echo "Build verification:"
+        echo "C engine: $(ls -la build/dpiracy 2>/dev/null && echo "EXISTS" || echo "MISSING")"
+        echo "Go dashboard: $(ls -la dashboard/dashboard 2>/dev/null && echo "EXISTS" || echo "MISSING")"
+        echo "All builds completed successfully"

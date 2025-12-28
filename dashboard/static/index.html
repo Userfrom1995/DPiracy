@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏴‍☠️ DPiracy Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏴‍☠️ DPiracy Dashboard</h1>
+            <p>Real-time Deep Packet Inspection</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="card">
+                <h3>📊 Live Statistics</h3>
+                <div class="stat-item">
+                    <span>Total Packets:</span>
+                    <span id="total-packets">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Total Bytes:</span>
+                    <span id="total-bytes">0 B</span>
+                </div>
+                <div class="stat-item">
+                    <span>Last Update:</span>
+                    <span id="last-update">Never</span>
+                </div>
+                <div class="status">
+                    <div class="status-dot inactive" id="status-dot"></div>
+                    <span id="status-text">Waiting for data...</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔍 Protocol Distribution</h3>
+                <div id="protocols"></div>
+            </div>
+
+            <div class="card" style="grid-column: 1 / -1;">
+                <h3>🌐 Active Connections</h3>
+                <table id="connections-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Source IP</th>
+                            <th>Destination IP</th>
+                            <th>Application</th>
+                            <th>Protocol</th>
+                            <th>Device Port</th>
+                            <th>Server Port</th>
+                            <th>Packets</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="9">No connections detected yet...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

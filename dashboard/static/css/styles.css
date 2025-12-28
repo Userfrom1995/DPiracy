@@ -1,0 +1,32 @@
+body {
+    font-family: 'Courier New', monospace;
+    background: #1a1a1a;
+    color: #00ff00;
+    margin: 0;
+    padding: 20px;
+}
+.container { max-width: 1200px; margin: 0 auto; }
+.header { text-align: center; margin-bottom: 30px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.card {
+    background: #2a2a2a;
+    border: 1px solid #00ff00;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.stat-item { display: flex; justify-content: space-between; margin: 10px 0; }
+.protocol-bar {
+    height: 20px;
+    background: #333;
+    margin: 5px 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.protocol-fill { height: 100%; transition: width 0.3s ease; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 8px; text-align: left; border-bottom: 1px solid #444; }
+.status { display: flex; align-items: center; gap: 10px; }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; }
+.active { background: #00ff00; }
+.inactive { background: #ff0000; }
