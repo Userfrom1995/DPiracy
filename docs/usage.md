@@ -11,8 +11,7 @@ sudo ./build/dpiracy -i <interface>
 
 #### Available Flags
 - `-i <interface>` - Network interface to monitor (required)
-  - Linux: `eth0`, `wlan0`, `lo`
-  - Windows: `"Wi-Fi"`, `"Ethernet"`, `"Local Area Connection"`
+  - Examples: `eth0`, `wlan0`, `lo`
 - `-o <directory>` - Output directory for JSON files (default: `./output`)
 - `-l <file>` - Log to file (writes all console output to the given file)
 - `-s` - Silent mode (no console output; still writes files and logs if `-l` is used)
@@ -27,10 +26,6 @@ sudo ./build/dpiracy -i wlan0 -o /tmp/dpi_output
 # Logging and silent
 sudo ./build/dpiracy -i eth0 -l dpiracy.log
 sudo ./build/dpiracy -i eth0 -s -l /var/log/dpiracy.log
-
-# Windows (MSYS2)
-./build/dpiracy.exe -i "Wi-Fi"
-./build/dpiracy.exe -i "Ethernet" -o /tmp/output -l dpiracy.log
 ```
 
 ### Go Dashboard
@@ -72,9 +67,7 @@ go run . -mode terminal -refresh 1
 
 # Terminal 2: Start packet capture
 cd build
-sudo ./dpiracy -i eth0  # Linux
-# OR
-./dpiracy.exe -i "Wi-Fi"  # Windows
+sudo ./dpiracy -i eth0
 ```
 
 ### Three-Terminal Setup (with traffic generation)

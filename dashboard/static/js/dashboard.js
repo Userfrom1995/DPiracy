@@ -82,21 +82,30 @@ function updateConnections(connections) {
         const application = conn.application && conn.application !== 'Unknown' ? conn.application : conn.dst_ip;
         const protocol = conn.detailed_protocol || conn.protocol;
 
+        // Display domain with tooltip for full readability
+        let domainDisplay = '';
+        if (conn.dst_domain && conn.dst_domain !== conn.dst_ip) {
+            domainDisplay = `<div class="domain-name" title="${conn.dst_domain}">${conn.dst_domain}</div>`;
+        }
+
         const detailsButton = conn.analysis_count > 0 ?
             `<button onclick="showDetails('${conn.dst_ip}:${conn.dst_port}')">View</button>` :
-            'Analyzing...';
+            `<span class="analyzing">Analyzing...</span>`;
 
         return `
             <tr>
                 <td>${status}</td>
                 <td>${conn.src_ip}</td>
-                <td>${conn.dst_ip}</td>
+                <td>
+                    ${conn.dst_ip}
+                    ${domainDisplay}
+                </td>
                 <td>${application}</td>
                 <td>${protocol}</td>
                 <td>${conn.device_port || conn.src_port}</td>
                 <td>${conn.server_port || conn.dst_port}</td>
                 <td>${formatNumber(conn.packet_count)}</td>
-                <td>${detailsButton}</td>
+                <td class="text-center">${detailsButton}</td>
             </tr>
         `;
     }).join('');

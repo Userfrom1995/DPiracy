@@ -1,6 +1,6 @@
 # Installation Guide
 
-## Linux Installation (Primary Support)
+## Linux Installation
 
 ### Prerequisites
 ```bash
@@ -38,41 +38,6 @@ cd ../dashboard
 go run . -mode terminal
 ```
 
-## Windows Installation (Experimental Support)
-
-### Prerequisites
-1. Install MSYS2: https://www.msys2.org/
-2. Install Npcap: https://npcap.com/
-3. Open MSYS2 MinGW 64-bit terminal
-
-### Dependencies
-```bash
-# In MSYS2 MinGW 64-bit terminal
-pacman -S mingw-w64-x86_64-gcc
-pacman -S mingw-w64-x86_64-cmake
-pacman -S mingw-w64-x86_64-libpcap
-pacman -S mingw-w64-x86_64-cjson
-pacman -S mingw-w64-x86_64-go
-pacman -S mingw-w64-x86_64-getopt
-```
-
-### Build Process
-```bash
-# Same as Linux
-mkdir build && cd build
-cmake ..
-ninja  # or make
-cd ..
-
-cd dashboard
-go mod tidy
-```
-
-### Known Issues
-- Requires Npcap installation
-- May need Administrator privileges
-- Interface names differ from Linux (e.g., "Wi-Fi", "Ethernet")
-
 ## macOS Installation (Untested)
 
 Should work similar to Linux with Homebrew:
@@ -87,11 +52,6 @@ brew install libpcap cjson cmake go
 - **Permission denied**: Run with `sudo`
 - **libpcap not found**: Install `libpcap-dev`
 - **Build fails**: Check CMake version (3.10+ required)
-
-### Windows
-- **pcap.h not found**: Install MinGW64 version of libpcap
-- **Interface not found**: Install Npcap, run as Administrator
-- **Build fails**: Ensure using MinGW64 terminal, not MSYS2 terminal
 
 ### General
 - **Go dashboard fails**: Check Go version (1.21+ required)

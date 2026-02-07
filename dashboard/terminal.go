@@ -173,10 +173,20 @@ func (td *TerminalDashboard) displayConnections(data *DashboardData) {
 			protocol = conn.Protocol
 		}
 		
+		// Format destination with domain
+		destination := conn.DstIP
+		if conn.DstDomain != "" && conn.DstDomain != conn.DstIP {
+			domain := conn.DstDomain
+			if len(domain) > 25 {
+				domain = domain[:22] + "..."
+			}
+			destination = fmt.Sprintf("%s\n(%s)", conn.DstIP, domain)
+		}
+
 		table.Append([]string{
 			status,
 			conn.SrcIP,
-			conn.DstIP,
+			destination,
 			application,
 			protocol,
 			fmt.Sprintf("%d", conn.DevicePort),
